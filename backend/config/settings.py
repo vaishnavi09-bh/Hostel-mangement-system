@@ -99,3 +99,16 @@ AI_DETECTOR_MODEL = os.getenv(
 )
 
 AUTH_USER_MODEL = 'accounts.User'
+LOGIN_URL = "/accounts/login/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/accounts/login/"
+
+# Role permissions
+LEAVE_APPROVER_ROLES = ["warden"]
+COMPLAINT_MANAGER_ROLES = ["warden"]
+COMPLAINT_NOTIFY_ROLES = ["principal", "warden"]
+STUDENT_MANAGER_ROLES = ["warden"]
+
+# Password setup
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3
+SETUP_LINK_DELIVERY = os.getenv("SETUP_LINK_DELIVERY", "show")
