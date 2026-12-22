@@ -1,5 +1,5 @@
-
 from django.contrib.auth import logout
+from django.views.decorators.http import require_POST
 from django.contrib.auth.views import (
     LoginView,
     PasswordResetConfirmView,
@@ -25,6 +25,7 @@ class CustomSetPasswordCompleteView(PasswordResetCompleteView):
     template_name = "registration/set_password_done.html"
 
 
+@require_POST
 def logout_view(request):
     logout(request)
     return redirect("accounts:login")
