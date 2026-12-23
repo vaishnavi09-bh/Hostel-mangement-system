@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management | Hostel Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link rel="stylesheet" href="static/css/sidebar.css">
+    <link rel="stylesheet" href="static/css/complaint-management.css">
+</head>
+
+<body data-page="complaints">
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content complaint-main">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+                <h2>Complaint Management</h2>
+            </div>
+            <div class="topbar-right">
+                <button class="notification-btn" aria-label="Notifications">♧</button>
+            </div>
+        </header>
+
+        <div class="complaint-content">
+
+            <section class="complaint-toolbar">
+                <div class="complaint-tabs" role="group" aria-label="Filter complaints">
+                    <button class="complaint-tab active" data-filter="All">All <span id="allCount">0</span></button>
+                    <button class="complaint-tab" data-filter="Pending">Pending</button>
+                    <button class="complaint-tab" data-filter="In Progress">In Progress</button>
+                    <button class="complaint-tab" data-filter="Resolved">Resolved</button>
+                </div>
+
+                <div class="complaint-search">
+                    <span>⌕</span>
+                    <input type="search" id="complaintSearch" placeholder="Search title, ID, or student...">
+                </div>
+            </section>
+
+            <section class="panel complaint-table-panel">
+                <div class="table-wrapper">
+                    <table class="complaint-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>COMPLAINT & STUDENT</th>
+                                <th>CATEGORY</th>
+                                <th>AI IMAGE AUTHENTICITY</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="complaintTableBody">
+
+                            <tr data-id="CMP-2049" data-status="In Progress">
+                                <td class="complaint-id">CMP-2049</td>
+                                <td>
+                                    <strong>Corridor LED Flickering — B-204</strong>
+                                    <span class="table-subtext">Ananya Deshmukh · 15 Dec 2026</span>
+                                </td>
+                                <td>Electrical</td>
+                                <td><span class="authenticity authentic">✓ Authentic</span></td>
+                                <td><span class="complaint-status progress">In Progress</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <a class="table-btn" href="./complaint-details.html?id=CMP-2049">View</a>
+                                        <a class="table-btn primary-table-btn" href="./resolve-complaint.html?id=CMP-2049">Resolve</a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-id="CMP-2048" data-status="Pending">
+                                <td class="complaint-id">CMP-2048</td>
+                                <td>
+                                    <strong>Broken Window Latch — C-112</strong>
+                                    <span class="table-subtext">Aarav Joshi · 14 Dec 2026</span>
+                                </td>
+                                <td>Carpentry</td>
+                                <td><span class="authenticity flagged">⚠ Flagged AI-Generated</span></td>
+                                <td><span class="complaint-status pending">Pending</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <a class="table-btn" href="./complaint-details.html?id=CMP-2048">Inspect</a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-id="CMP-2045" data-status="Resolved">
+                                <td class="complaint-id">CMP-2045</td>
+                                <td>
+                                    <strong>Water Cooler Filter Alert — Block A</strong>
+                                    <span class="table-subtext">Sneha Patil · 12 Dec 2026</span>
+                                </td>
+                                <td>Plumbing</td>
+                                <td><span class="authenticity authentic">✓ Authentic</span></td>
+                                <td><span class="complaint-status resolved">Resolved</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <a class="table-btn" href="./complaint-details.html?id=CMP-2045">History</a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <div class="complaint-empty" id="complaintEmpty" hidden>
+                        No complaints found.
+                    </div>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">Hostel Attendance · Warden Portal</footer>
+        </div>
+    </main>
+
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/complaint-management.js"></script>
+</body>
+</html>

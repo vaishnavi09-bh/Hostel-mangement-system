@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Warden Dashboard | Hostel Attendance</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link rel="stylesheet" href=".static/css/sidebar.css">
+
+</head>
+
+<body data-page="overview">
+
+<div class="app-layout">
+
+    <!-- Reusable Sidebar Component -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="overview">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+                <h2>Warden Overview</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn" aria-label="Notifications">
+                    ♧
+                    <span></span>
+                </button>
+
+                <a href="./login.html" class="logout-btn">
+                    ⇥ Sign Out
+                </a>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <div>
+                    <h1>Good afternoon, Warden</h1>
+                    <p id="currentDate">Hostel attendance overview</p>
+                </div>
+
+                <div class="welcome-actions">
+
+                    <button class="secondary-btn" onclick="showDemoMessage()">
+                        + Add Student
+                    </button>
+
+                    <button class="primary-btn" onclick="showDemoMessage()">
+                        ◈ Publish Notice
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Students</span>
+                        <span class="stat-icon purple">♙</span>
+                    </div>
+
+                    <h2>486</h2>
+                    <p>Across all residence blocks</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Present Today</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+
+                    <h2>452</h2>
+                    <p>Students marked present</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Absent Today</span>
+                        <span class="stat-icon red">!</span>
+                    </div>
+
+                    <h2>34</h2>
+                    <p>Attendance not recorded</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Attendance Rate</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+
+                    <h2>93.0%</h2>
+                    <p>Today's attendance percentage</p>
+
+                </article>
+
+            </section>
+
+            <!-- Charts -->
+            <section class="charts-grid">
+
+                <article class="panel chart-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Weekly Attendance Trend</h3>
+                            <p>Present vs absent students</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="panel chart-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Attendance Distribution</h3>
+                            <p>Today's attendance status</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Recent Biometric Attendance -->
+            <section class="panel table-panel" id="attendance">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Recent Biometric Attendance</h3>
+                        <p>Latest attendance records received</p>
+                    </div>
+
+                    <a href="#attendance" class="view-link">
+                        View all →
+                    </a>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Block</th>
+                                <th>Check-in</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>HST-101</td>
+                                <td>Rohan Kulkarni</td>
+                                <td>Block A</td>
+                                <td>07:12 PM</td>
+                                <td><span class="status present">Present</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>HST-102</td>
+                                <td>Priya Menon</td>
+                                <td>Block B</td>
+                                <td>07:18 PM</td>
+                                <td><span class="status present">Present</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>HST-103</td>
+                                <td>Kabir Verma</td>
+                                <td>Block A</td>
+                                <td>--</td>
+                                <td><span class="status absent">Absent</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>HST-104</td>
+                                <td>Ananya Shah</td>
+                                <td>Block C</td>
+                                <td>07:25 PM</td>
+                                <td><span class="status present">Present</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Leave and Complaints -->
+            <section class="bottom-grid">
+
+                <!-- Leave Requests -->
+                <article class="panel" id="leaves">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Pending Leave Approvals</h3>
+                            <p>Requests waiting for your review</p>
+                        </div>
+
+                        <a href="#leaves" class="view-link">View all</a>
+
+                    </div>
+
+                    <div class="request-list">
+
+                        <div class="request-item">
+
+                            <div>
+                                <h4>Rohan Kulkarni</h4>
+                                <p>HST-101 · 18–21 Dec 2026</p>
+                            </div>
+
+                            <button class="small-btn" onclick="showDemoMessage()">
+                                Review
+                            </button>
+
+                        </div>
+
+                        <div class="request-item">
+
+                            <div>
+                                <h4>Priya Menon</h4>
+                                <p>HST-102 · 19–23 Dec 2026</p>
+                            </div>
+
+                            <button class="small-btn" onclick="showDemoMessage()">
+                                Review
+                            </button>
+
+                        </div>
+
+                        <div class="request-item">
+
+                            <div>
+                                <h4>Kabir Verma</h4>
+                                <p>HST-103 · 16–17 Dec 2026</p>
+                            </div>
+
+                            <button class="small-btn" onclick="showDemoMessage()">
+                                Review
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- Complaints -->
+                <article class="panel" id="complaints">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Recent Complaints</h3>
+                            <p>Latest student complaints</p>
+                        </div>
+
+                        <a href="#complaints" class="view-link">View all</a>
+
+                    </div>
+
+                    <div class="complaint-list">
+
+                        <div class="complaint-item">
+
+                            <div>
+                                <h4>Corridor Light Flickering</h4>
+                                <p>Block B · Room 204</p>
+                                <span class="status pending">Pending</span>
+                            </div>
+
+                            <button class="small-btn" onclick="showDemoMessage()">
+                                Inspect
+                            </button>
+
+                        </div>
+
+                        <div class="complaint-item">
+
+                            <div>
+                                <h4>Broken Window Latch</h4>
+                                <p>Block C · Room 112</p>
+                                <span class="status pending">Under Review</span>
+                            </div>
+
+                            <button class="small-btn" onclick="showDemoMessage()">
+                                Inspect
+                            </button>
+
+                        </div>
+
+                        <div class="complaint-item">
+
+                            <div>
+                                <h4>Water Cooler Issue</h4>
+                                <p>Block A · Common Area</p>
+                                <span class="status present">Resolved</span>
+                            </div>
+
+                            <button class="small-btn" onclick="showDemoMessage()">
+                                Inspect
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                Hostel Attendance System · Warden Console
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./js/sidebar.js"></script>
+<script src="./js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details | Hostel Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link rel="stylesheet" href="static/css/sidebar.css">
+    <link rel="stylesheet" href="static/css/complaint-management.css">
+</head>
+
+<body data-page="complaints">
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content complaint-main">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+                <a href="./complaint-management.html" class="page-back">←</a>
+                <h2 id="detailPageTitle">Complaint Details</h2>
+            </div>
+            <span class="complaint-status progress" id="detailStatus">In Progress</span>
+        </header>
+
+        <div class="complaint-content">
+
+            <div class="detail-layout">
+
+                <div class="detail-left">
+
+                    <section class="panel complaint-description-card">
+                        <div class="description-meta">
+                            <span class="category-tag" id="detailCategory">Electrical & Lighting</span>
+                            <span class="submitted-date">Submitted 15 Dec 2026, 09:15 AM</span>
+                        </div>
+
+                        <h1 id="detailTitle">Corridor LED Flickering & Damp Ceiling — Block B, 204</h1>
+
+                        <p class="complaint-description" id="detailDescription">
+                            The corridor ceiling LED panel outside Room B-204 has been flickering continuously since yesterday evening, and there is minor water seepage around the fixture corner.
+                        </p>
+
+                        <div class="reported-student">
+                            <div class="reporter-avatar">AD</div>
+                            <div>
+                                <strong id="detailStudent">Ananya Deshmukh</strong>
+                                <span id="detailStudentInfo">STU-2026-0418 · Block B · 204</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel evidence-panel">
+                        <h3>Submitted Supporting Evidence</h3>
+
+                        <div class="evidence-preview" id="submittedEvidence">
+                            <div class="evidence-placeholder">
+                                <span>▧</span>
+                                <strong>Submitted evidence image</strong>
+                                <small>Demo preview — connect uploaded complaint images through the backend.</small>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <aside class="detail-right">
+
+                    <section class="panel authenticity-panel">
+                        <h3>♢ AI Image Authenticity</h3>
+
+                        <div class="authenticity-result">
+                            <strong>Demo result: Not connected</strong>
+                            <p>Image authenticity analysis will appear here when an AI verification service is integrated.</p>
+                        </div>
+
+                        <p class="authenticity-note">
+                            This check is intended to evaluate whether submitted evidence is an original photograph or AI-generated.
+                        </p>
+                    </section>
+
+                    <section class="panel update-status-panel">
+                        <h3>Update Status</h3>
+
+                        <button type="button" class="status-action-btn" id="markProgressBtn">
+                            Mark as In Progress
+                        </button>
+
+                        <a class="status-action-btn resolve-action" id="proceedResolveBtn"
+                           href="./resolve-complaint.html?id=CMP-2049">
+                            ✓ Proceed to Resolve
+                        </a>
+
+                        <p class="action-feedback" id="detailFeedback" aria-live="polite"></p>
+                    </section>
+
+                </aside>
+            </div>
+
+            <footer class="dashboard-footer">Hostel Attendance · Warden Portal</footer>
+        </div>
+    </main>
+
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/complaint-management.js"></script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --orange: #b45309;
+    --orange-dark: #92400e;
+    --cream: #fffaf6;
+    --peach: #fff0e6;
+    --text: #292524;
+    --muted: #78716c;
+    --border: #e9ded5;
+    --white: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    font-family: "Inter", sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: clip;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================================
+   2. AESTHETIC BACKGROUND
+========================================= */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 15%,
+            rgba(255, 218, 190, 0.45),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 88% 85%,
+            rgba(255, 224, 197, 0.55),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #fffaf6,
+            #fff7f0,
+            #fffaf7
+        );
+}
+
+.background-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(180, 83, 9, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(180, 83, 9, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 48px 48px;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    animation: float 12s ease-in-out infinite;
+}
+
+.glow-one {
+    width: 330px;
+    height: 330px;
+    top: -120px;
+    left: -100px;
+    background: rgba(255, 190, 140, 0.22);
+}
+
+.glow-two {
+    width: 380px;
+    height: 380px;
+    bottom: -160px;
+    right: -100px;
+    background: rgba(255, 205, 170, 0.24);
+    animation-delay: -4s;
+}
+
+.glow-three {
+    width: 180px;
+    height: 180px;
+    top: 48%;
+    left: 12%;
+    background: rgba(255, 225, 205, 0.28);
+    animation-delay: -7s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(20px, -15px);
+    }
+}
+
+/* =========================================
+   3. PAGE LAYOUT
+========================================= */
+
+.page-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 24px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+
+    animation: appear 0.7s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   4. LOGIN CARD
+========================================= */
+
+.login-card {
+    width: 100%;
+    min-width: 0;
+
+    background: rgba(255, 255, 255, 0.93);
+
+    border: 1px solid rgba(226, 210, 196, 0.85);
+    border-radius: 22px;
+
+    padding: 46px 44px;
+
+    box-shadow:
+        0 20px 60px rgba(100, 60, 30, 0.055),
+        0 3px 10px rgba(100, 60, 30, 0.025);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* =========================================
+   5. HEADING
+========================================= */
+
+.card-heading {
+    margin-bottom: 36px;
+}
+
+.card-heading h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.25;
+    margin-bottom: 11px;
+}
+
+.card-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   6. FORM ELEMENTS
+========================================= */
+
+.form-group {
+    margin-bottom: 26px;
+}
+
+.field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 11px;
+}
+
+/* ROLE SELECTOR */
+
+.role-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+
+    background: #fff0e7;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.role-btn {
+    min-width: 0;
+    padding: 14px 8px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #62534a;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.role-btn:hover {
+    color: var(--orange-dark);
+}
+
+.role-btn.active {
+    background: var(--white);
+    color: var(--orange-dark);
+
+    box-shadow: 0 2px 8px rgba(80, 45, 20, 0.08);
+}
+
+/* =========================================
+   7. INPUT FIELDS
+========================================= */
+
+input[type="text"],
+input[type="password"] {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+
+    padding: 0 15px;
+
+    border: 1px solid #ddd5ce;
+    border-radius: 9px;
+
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+
+    color: var(--text);
+    font-size: 14px;
+
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #aaa29c;
+}
+
+input:focus {
+    border-color: #c77b40;
+
+    box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.09);
+}
+
+/* =========================================
+   8. PASSWORD SECTION
+========================================= */
+
+.password-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.password-heading a {
+    color: var(--orange-dark);
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    margin-bottom: 11px;
+    white-space: nowrap;
+}
+
+.password-heading a:hover {
+    text-decoration: underline;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.password-wrapper input {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: #71665e;
+    font-size: 18px;
+}
+
+/* =========================================
+   9. REMEMBER ME
+========================================= */
+
+.remember-row {
+    margin: 3px 0 24px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #6b625c;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.remember-label input {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    accent-color: var(--orange);
+}
+
+/* =========================================
+   10. SUBMIT BUTTON
+========================================= */
+
+.submit-btn {
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--orange);
+    color: var(--white);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+    background: var(--orange-dark);
+    box-shadow: 0 6px 18px rgba(180, 83, 9, 0.18);
+    transform: translateY(-1px);
+}
+
+.submit-btn .arrow {
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+.submit-btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* =========================================
+   11. ROLE INFORMATION
+========================================= */
+
+.role-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    background: #fff6f0;
+    border: 1px solid #f0e0d4;
+    border-radius: 10px;
+
+    padding: 17px;
+    margin-top: 23px;
+}
+
+.info-icon {
+    color: var(--orange);
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.role-info p {
+    min-width: 0;
+    color: #6b5e54;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.role-info strong {
+    color: var(--text);
+}
+
+/* =========================================
+   12. VALIDATION MESSAGE
+========================================= */
+
+.form-message {
+    display: none;
+    font-size: 12px;
+    margin: -8px 0 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.form-message.error {
+    display: block;
+    color: #c62828;
+}
+
+.form-message.success {
+    display: block;
+    color: #287443;
+}
+
+/* =========================================
+   13. FOOTER
+========================================= */
+
+.help-text {
+    text-align: center;
+    color: #8a817b;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin-top: 25px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   14. TABLET
+========================================= */
+
+@media (max-width: 768px) {
+    .login-wrapper {
+        max-width: 500px;
+    }
+
+    .login-card {
+        padding: 36px 30px;
+    }
+
+    .card-heading h1 {
+        font-size: 27px;
+    }
+}
+
+/* =========================================
+   15. MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+    .page-container {
+        padding: 24px 14px;
+        align-items: center;
+    }
+
+    .login-wrapper {
+        max-width: 100%;
+    }
+
+    .login-card {
+        padding: 28px 20px;
+        border-radius: 17px;
+    }
+
+    .card-heading {
+        margin-bottom: 28px;
+    }
+
+    .card-heading h1 {
+        font-size: 23px;
+        letter-spacing: -0.6px;
+    }
+
+    .card-heading p {
+        font-size: 13px;
+    }
+
+    .form-group {
+        margin-bottom: 21px;
+    }
+
+    .field-label {
+        font-size: 12px;
+    }
+
+    .role-btn {
+        padding: 12px 6px;
+        font-size: 13px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        height: 49px;
+        font-size: 13px;
+    }
+
+    .password-heading a {
+        font-size: 11px;
+    }
+
+    .remember-label {
+        font-size: 12px;
+    }
+
+    .submit-btn {
+        height: 50px;
+        font-size: 14px;
+    }
+
+    .role-info {
+        padding: 14px;
+        margin-top: 20px;
+    }
+
+    .role-info p {
+        font-size: 12px;
+    }
+
+    .help-text {
+        font-size: 11px;
+        margin-top: 19px;
+        padding: 0 5px;
+    }
+}
+
+/* =========================================
+   16. SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+    .page-container {
+        padding: 20px 10px;
+    }
+
+    .login-card {
+        padding: 24px 16px;
+    }
+
+    .card-heading h1 {
+        font-size: 21px;
+    }
+
+    .password-heading {
+        gap: 5px;
+    }
+
+    .password-heading a {
+        font-size: 10px;
+    }
+
+    .role-info {
+        gap: 9px;
+    }
+}
+
+/* =========================================
+   17. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

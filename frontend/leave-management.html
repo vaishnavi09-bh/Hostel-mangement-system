@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Applications | Hostel Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Existing project styles -->
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link rel="stylesheet" href="static/css/sidebar.css">
+
+    <!-- New page styles -->
+    <link rel="stylesheet" href="./css/leave-management.css">
+</head>
+
+<body data-page="leaves">
+
+    <!-- Existing shared sidebar -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+                <h2>Leave Applications</h2>
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-btn" aria-label="Notifications">♧</button>
+            </div>
+        </header>
+
+        <div class="leave-content">
+
+            <!-- Page heading -->
+            <section class="welcome-section">
+                <div>
+                    <h1>Leave Applications</h1>
+                    <p>Review and manage student leave requests.</p>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Applications</span>
+                        <span class="stat-icon purple">▤</span>
+                    </div>
+                    <h2 id="totalCount">0</h2>
+                    <p>All submitted requests</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Requests</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h2 id="pendingCount">0</h2>
+                    <p>Awaiting warden approval</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Approved</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="approvedCount">0</h2>
+                    <p>Approved leave requests</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Rejected</span>
+                        <span class="stat-icon red">✕</span>
+                    </div>
+                    <h2 id="rejectedCount">0</h2>
+                    <p>Rejected leave requests</p>
+                </div>
+
+            </section>
+
+            <!-- Applications panel -->
+            <section class="panel leave-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>All Leave Requests</h3>
+                        <p>Check application details and update request status.</p>
+                    </div>
+                </div>
+
+                <!-- Search and filters -->
+                <div class="leave-filters">
+
+                    <div class="leave-search">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search by student name or roll number..."
+                        >
+                    </div>
+
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <select id="typeFilter" aria-label="Filter by leave type">
+                        <option value="all">All Leave Types</option>
+                        <option value="Home Visit">Home Visit</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button type="button" class="reset-filter-btn" id="resetFilters">
+                        Reset
+                    </button>
+
+                </div>
+
+                <!-- Table -->
+                <div class="table-wrapper">
+                    <table class="leave-table">
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>LEAVE TYPE</th>
+                                <th>FROM DATE</th>
+                                <th>TO DATE</th>
+                                <th>APPLIED ON</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaveTableBody">
+
+                            <tr data-status="Pending" data-type="Home Visit">
+                                <td>
+                                    <div class="leave-student">
+                                        <div class="leave-avatar">AD</div>
+                                        <div>
+                                            <strong>Ananya Deshmukh</strong>
+                                            <span>23CS0418</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Home Visit</td>
+                                <td>20 Dec 2026</td>
+                                <td>23 Dec 2026</td>
+                                <td>17 Dec 2026</td>
+                                <td><span class="leave-status pending">Pending</span></td>
+                                <td>
+                                    <button class="view-application-btn"
+                                        data-name="Ananya Deshmukh"
+                                        data-roll="23CS0418"
+                                        data-type="Home Visit"
+                                        data-from="20 Dec 2026"
+                                        data-to="23 Dec 2026"
+                                        data-reason="Visiting home for a family function.">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="Pending" data-type="Medical">
+                                <td>
+                                    <div class="leave-student">
+                                        <div class="leave-avatar lavender">RK</div>
+                                        <div>
+                                            <strong>Rahul Kulkarni</strong>
+                                            <span>23ME0021</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Medical</td>
+                                <td>19 Dec 2026</td>
+                                <td>21 Dec 2026</td>
+                                <td>17 Dec 2026</td>
+                                <td><span class="leave-status pending">Pending</span></td>
+                                <td>
+                                    <button class="view-application-btn"
+                                        data-name="Rahul Kulkarni"
+                                        data-roll="23ME0021"
+                                        data-type="Medical"
+                                        data-from="19 Dec 2026"
+                                        data-to="21 Dec 2026"
+                                        data-reason="Medical appointment and rest.">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="Approved" data-type="Personal">
+                                <td>
+                                    <div class="leave-student">
+                                        <div class="leave-avatar green">SP</div>
+                                        <div>
+                                            <strong>Sneha Patil</strong>
+                                            <span>24CE0015</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Personal</td>
+                                <td>18 Dec 2026</td>
+                                <td>19 Dec 2026</td>
+                                <td>16 Dec 2026</td>
+                                <td><span class="leave-status approved">Approved</span></td>
+                                <td>
+                                    <button class="view-application-btn"
+                                        data-name="Sneha Patil"
+                                        data-roll="24CE0015"
+                                        data-type="Personal"
+                                        data-from="18 Dec 2026"
+                                        data-to="19 Dec 2026"
+                                        data-reason="Personal work.">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="Rejected" data-type="Home Visit">
+                                <td>
+                                    <div class="leave-student">
+                                        <div class="leave-avatar red">AM</div>
+                                        <div>
+                                            <strong>Akash More</strong>
+                                            <span>23EE0032</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Home Visit</td>
+                                <td>22 Dec 2026</td>
+                                <td>25 Dec 2026</td>
+                                <td>15 Dec 2026</td>
+                                <td><span class="leave-status rejected">Rejected</span></td>
+                                <td>
+                                    <button class="view-application-btn"
+                                        data-name="Akash More"
+                                        data-roll="23EE0032"
+                                        data-type="Home Visit"
+                                        data-from="22 Dec 2026"
+                                        data-to="25 Dec 2026"
+                                        data-reason="Requested leave for a home visit.">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <div class="leave-empty-state" id="emptyState" hidden>
+                        No leave applications found.
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                Hostel Attendance · Warden Portal
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Application details modal -->
+    <div class="leave-modal-overlay" id="leaveModal" aria-hidden="true">
+        <section class="leave-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+            <div class="leave-modal-heading">
+                <div>
+                    <h3 id="modalTitle">Leave Application Details</h3>
+                    <p>Review the student's leave request.</p>
+                </div>
+
+                <button type="button" id="closeModal" class="close-modal" aria-label="Close">
+                    ✕
+                </button>
+            </div>
+
+            <div class="leave-details">
+                <div>
+                    <span>Student Name</span>
+                    <strong id="detailName">-</strong>
+                </div>
+                <div>
+                    <span>College Roll Number</span>
+                    <strong id="detailRoll">-</strong>
+                </div>
+                <div>
+                    <span>Leave Type</span>
+                    <strong id="detailType">-</strong>
+                </div>
+                <div>
+                    <span>From Date</span>
+                    <strong id="detailFrom">-</strong>
+                </div>
+                <div>
+                    <span>To Date</span>
+                    <strong id="detailTo">-</strong>
+                </div>
+
+                <div class="leave-reason">
+                    <span>Reason for Leave</span>
+                    <p id="detailReason">-</p>
+                </div>
+            </div>
+
+            <div class="leave-modal-actions">
+                <button type="button" class="reject-leave-btn" id="rejectBtn">Reject</button>
+                <button type="button" class="approve-leave-btn" id="approveBtn">Approve</button>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- Existing shared sidebar and new page script -->
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/leave-management.js"></script>
+
+</body>
+</html>

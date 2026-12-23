@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student | Hostel Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link rel="stylesheet" href="static/css/sidebar.css">
+    <link rel="stylesheet" href="static/css/edit-student.css">
+</head>
+
+<body data-page="students">
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content edit-student-main">
+
+        <header class="edit-topbar">
+
+            <div class="edit-topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    ☰
+                </button>
+
+                <a href="./edit-student.html" class="back-link">←</a>
+
+                <h2>Edit Student</h2>
+
+            </div>
+
+            <button class="deactivate-btn" id="deactivateBtn">
+                ♙ Deactivate Student
+            </button>
+
+        </header>
+
+        <div class="edit-student-content">
+
+            <form id="editStudentForm">
+
+                <!-- Student & Academic Details -->
+                <section class="form-card">
+
+                    <div class="form-card-heading">
+                        <h3>Student & Academic Details</h3>
+                        <span class="active-status">Active</span>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span>*</span></label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Enter student's full name"
+                                value="Ananya Deshmukh"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rollNumber">College Roll Number <span>*</span></label>
+                            <input
+                                type="text"
+                                id="rollNumber"
+                                name="rollNumber"
+                                placeholder="Enter college roll number"
+                                value="23CS0418"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="username">Username (Auto-generated)</label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Generated from roll number"
+                                value="23cs0418"
+                                readonly>
+                        </div>
+
+                        
+<div class="form-group">
+    <label for="course">Diploma Branch <span>*</span></label>
+
+    <select id="course" name="course" required>
+        <option value="Computer Engineering">Computer Engineering</option>
+        <option value="Mechanical Engineering">Mechanical Engineering</option>
+        <option value="Electrical Engineering">Electrical Engineering</option>
+        <option value="Civil Engineering">Civil Engineering</option>
+        <option value="Automobile Engineering">Automobile Engineering</option>
+    </select>
+</div>
+
+
+                        <div class="form-group">
+                            <label for="semester">Year / Semester <span>*</span></label>
+                            <select id="semester" name="semester" required>
+                                <option value="Year 1 - Semester 1">Year 1 · Sem 1</option>
+                                <option value="Year 1 - Semester 2">Year 1 · Sem 2</option>
+                                <option value="Year 2 - Semester 3">Year 2 · Sem 3</option>
+                                <option value="Year 2 - Semester 4">Year 2 · Sem 4</option>
+                                <option value="Year 3 - Semester 5" selected>Year 3 · Sem 5</option>
+                                <option value="Year 3 - Semester 6">Year 3 · Sem 6</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="homeCity">Home City</label>
+                            <input
+                                type="text"
+                                id="homeCity"
+                                name="homeCity"
+                                placeholder="Enter home city"
+                                value="Nagpur, Maharashtra">
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Contact & Guardian Details -->
+                <section class="form-card">
+
+                    <div class="form-card-heading">
+                        <h3>Contact & Parent / Guardian Details</h3>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="studentPhone">
+                                Student Contact Number <span>*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="studentPhone"
+                                name="studentPhone"
+                                placeholder="Enter student contact number"
+                                value="+91 98230 44119"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parentName">
+                                Parent / Guardian Name <span>*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="parentName"
+                                name="parentName"
+                                placeholder="Enter parent/guardian name"
+                                value="Vikram Deshmukh"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parentPhone">
+                                Parent / Guardian Contact Number <span>*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="parentPhone"
+                                name="parentPhone"
+                                placeholder="Enter guardian contact number"
+                                value="+91 98230 44120"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="relationship">Relationship</label>
+                            <input
+                                type="text"
+                                id="relationship"
+                                name="relationship"
+                                placeholder="Father / Mother / Guardian"
+                                value="Father">
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Hostel Room Information -->
+                <section class="form-card">
+
+                    <div class="form-card-heading">
+                        <h3>Hostel Room Information</h3>
+                    </div>
+
+                    <div class="form-grid three-columns">
+
+                        <div class="form-group">
+                            <label for="hostelBlock">
+                                Hostel Block <span>*</span>
+                            </label>
+
+                            <select id="hostelBlock" name="hostelBlock" required>
+                                <option value="Block A">Block A</option>
+                                <option value="Block B">Block B</option>
+                                <option value="Block C">Block C</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roomNumber">
+                                Room Number <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="roomNumber"
+                                name="roomNumber"
+                                placeholder="Enter room number"
+                                value="204"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admissionDate">Admission Date</label>
+
+                            <input
+                                type="date"
+                                id="admissionDate"
+                                name="admissionDate"
+                                value="2024-08-01">
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Actions -->
+                <div class="form-actions">
+
+                    <a href="./edit-student.html" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="save-btn">
+                        ▣ Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/edit-student.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolve Complaint | Hostel Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link rel="stylesheet" href="static/css/sidebar.css">
+    <link rel="stylesheet" href="static/css/complaint-management.css">
+</head>
+
+<body data-page="complaints">
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content complaint-main">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+                <a href="./complaint-details.html?id=CMP-2049" class="page-back">←</a>
+                <h2 id="resolvePageTitle">Resolve Complaint CMP-2049</h2>
+            </div>
+        </header>
+
+        <div class="complaint-content resolve-content">
+
+            <section class="panel resolve-panel">
+
+                <div class="resolve-heading">
+                    <h3>Upload Resolution Evidence</h3>
+                    <p>Once marked as Resolved, the student can be notified to verify the resolution.</p>
+                </div>
+
+                <form id="resolveForm">
+
+                    <div class="form-field">
+                        <label for="resolutionSummary">Resolution Summary <span>*</span></label>
+                        <textarea
+                            id="resolutionSummary"
+                            name="resolutionSummary"
+                            rows="4"
+                            placeholder="Describe the action taken to resolve this complaint..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="resolutionPhoto">Resolution Evidence Photo <span>*</span></label>
+                        <input
+                            type="file"
+                            id="resolutionPhoto"
+                            name="resolutionPhoto"
+                            accept="image/*"
+                            required>
+                    </div>
+
+                    <div class="resolution-preview-layout">
+
+                        <div class="resolution-image-preview" id="resolutionPreview">
+                            <div class="evidence-placeholder">
+                                <span>▧</span>
+                                <strong>Resolution photo preview</strong>
+                                <small>Select an image to preview it here.</small>
+                            </div>
+                        </div>
+
+                        <div class="authenticity-result resolution-authenticity">
+                            <strong>♢ AI Image Authenticity Check</strong>
+                            <p>Not connected</p>
+                            <small>Connect an image verification service to analyze the uploaded resolution photo.</small>
+                        </div>
+
+                    </div>
+
+                    <div class="resolve-actions">
+                        <a href="./complaint-details.html?id=CMP-2049" class="cancel-resolution-btn">Cancel</a>
+                        <button type="submit" class="resolve-submit-btn">✓ Mark Complaint as Resolved</button>
+                    </div>
+
+                    <p class="action-feedback" id="resolveFeedback" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+            <footer class="dashboard-footer">Hostel Attendance · Warden Portal</footer>
+        </div>
+    </main>
+
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/complaint-management.js"></script>
+</body>
+</html>
