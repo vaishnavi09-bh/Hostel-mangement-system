@@ -1,0 +1,185 @@
+```django
+{% extends "base.html" %}
+
+{% block title %}Manage Students | Hostel Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .students-page {
+        min-height: calc(100vh - 70px);
+        padding: 35px 20px;
+        background: #fffaf6;
+    }
+
+    .students-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .students-header h2 {
+        color: #292524;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .students-header p {
+        color: #78716c;
+        margin-bottom: 0;
+        font-size: 14px;
+    }
+
+    .add-student-btn {
+        background: #b45309;
+        color: white;
+        padding: 11px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .add-student-btn:hover {
+        background: #92400e;
+        color: white;
+    }
+
+    .students-card {
+        background: white;
+        border: 1px solid #e9ded5;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 8px 25px rgba(100, 60, 30, 0.04);
+    }
+
+    .students-table th {
+        background: #fff6f0;
+        color: #57534e;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .students-table td {
+        color: #44403c;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .action-link {
+        color: #b45309;
+        text-decoration: none;
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+    .action-link:hover {
+        color: #92400e;
+        text-decoration: underline;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px 15px;
+        color: #78716c;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<main class="students-page">
+
+    <div class="container-fluid">
+
+        <!-- Page Header -->
+        <div class="students-header">
+
+            <div>
+                <h2>Manage Students</h2>
+                <p>View and manage hostel student records.</p>
+            </div>
+
+            <a href="#" class="add-student-btn">
+                + Add Student
+            </a>
+
+        </div>
+
+        <!-- Student Table -->
+        <section class="students-card">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover students-table mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th>Phone</th>
+                            <th>Room Number</th>
+                            <th>Branch</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>{{ student.user.get_full_name }}</td>
+
+                                <td>{{ student.user.username }}</td>
+
+                                <td>{{ student.phone }}</td>
+
+                                <td>{{ student.room_number }}</td>
+
+                                <td>{{ student.branch }}</td>
+
+                                <td>
+                                    <a href="#"
+                                       class="action-link">
+                                        View
+                                    </a>
+
+                                    <a href="#"
+                                       class="action-link">
+                                        Edit
+                                    </a>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="7">
+                                    <div class="empty-state">
+                                        <h5>No Students Found</h5>
+                                        <p>Student records will appear here once available.</p>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}
+```

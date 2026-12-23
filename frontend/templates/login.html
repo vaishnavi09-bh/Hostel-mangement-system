@@ -1,0 +1,118 @@
+```django
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign In | Hostel Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="background-effects">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+    <div class="background-grid"></div>
+</div>
+
+<main class="page-container">
+    <div class="login-wrapper">
+
+        <section class="login-card">
+
+            <div class="card-heading">
+                <h1>Sign in to your account</h1>
+                <p>Enter your institutional credentials.</p>
+            </div>
+
+            <form method="POST" action="{% url 'accounts:login' %}">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}"
+                           class="field-label">
+                        Institutional Email or ID
+                    </label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        id="{{ form.username.id_for_label }}"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-group">
+
+                    <div class="password-heading">
+                        <label for="{{ form.password.id_for_label }}"
+                               class="field-label">
+                            Password
+                        </label>
+                    </div>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            name="password"
+                            id="{{ form.password.id_for_label }}"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Show password">
+                            Show
+                        </button>
+                    </div>
+
+                    {{ form.password.errors }}
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span>Sign In to Portal</span>
+                    <span class="arrow">→</span>
+                </button>
+
+            </form>
+
+            <div class="role-info">
+                <span class="info-icon">✦</span>
+                <p>
+                    Access to portal features depends on your assigned
+                    account role.
+                </p>
+            </div>
+
+        </section>
+
+        <p class="help-text">
+            Need help accessing your account?
+            Contact your administrator.
+        </p>
+
+    </div>
+</main>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/script.js' %}"></script>
+{% endblock %}
+```

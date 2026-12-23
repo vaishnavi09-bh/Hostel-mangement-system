@@ -1,0 +1,248 @@
+```django
+{% extends "base.html" %}
+
+{% block title %}Student Details | Hostel Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .detail-page {
+        min-height: calc(100vh - 70px);
+        padding: 35px 20px;
+        background: #fffaf6;
+    }
+
+    .detail-card {
+        max-width: 950px;
+        margin: auto;
+        padding: 30px;
+        background: #fff;
+        border: 1px solid #e9ded5;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(100, 60, 30, 0.05);
+    }
+
+    .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .detail-header h2 {
+        color: #292524;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .detail-header p {
+        color: #78716c;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .detail-section {
+        margin-top: 25px;
+    }
+
+    .detail-section h5 {
+        color: #92400e;
+        font-weight: 700;
+        font-size: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f0e0d4;
+        margin-bottom: 18px;
+    }
+
+    .detail-item {
+        margin-bottom: 20px;
+    }
+
+    .detail-label {
+        display: block;
+        color: #78716c;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .detail-value {
+        color: #292524;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .edit-btn {
+        background: #b45309;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .edit-btn:hover {
+        background: #92400e;
+        color: white;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 25px;
+        color: #92400e;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .back-btn:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<main class="detail-page">
+
+    <div class="container">
+
+        <section class="detail-card">
+
+            <!-- Header -->
+            <div class="detail-header">
+
+                <div>
+                    <h2>Student Details</h2>
+                    <p>Complete student and hostel information.</p>
+                </div>
+
+                <a href="#" class="edit-btn">
+                    Edit Student
+                </a>
+
+            </div>
+
+            <!-- Personal Information -->
+            <div class="detail-section">
+
+                <h5>Personal Information</h5>
+
+                <div class="row">
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Full Name</span>
+                        <span class="detail-value">
+                            {{ student.user.get_full_name|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Student ID</span>
+                        <span class="detail-value">
+                            {{ student.user.username|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Branch</span>
+                        <span class="detail-value">
+                            {{ student.branch|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Academic Year</span>
+                        <span class="detail-value">
+                            {{ student.year|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Contact Information -->
+            <div class="detail-section">
+
+                <h5>Contact Information</h5>
+
+                <div class="row">
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Student Phone</span>
+                        <span class="detail-value">
+                            {{ student.phone|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Home City</span>
+                        <span class="detail-value">
+                            {{ student.home_city|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Parent / Guardian</span>
+                        <span class="detail-value">
+                            {{ student.parent_name|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Parent Phone</span>
+                        <span class="detail-value">
+                            {{ student.parent_phone|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Hostel Information -->
+            <div class="detail-section">
+
+                <h5>Hostel Information</h5>
+
+                <div class="row">
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Hostel Block</span>
+                        <span class="detail-value">
+                            {{ student.hostel_block|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Room Number</span>
+                        <span class="detail-value">
+                            {{ student.room_number|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 detail-item">
+                        <span class="detail-label">Admission Date</span>
+                        <span class="detail-value">
+                            {{ student.admission_date|default:"Not provided" }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="#" class="back-btn">
+                ← Back to Student List
+            </a>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}
+```
