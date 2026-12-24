@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Warden Profile{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+    <h2>My Profile</h2>
+    <p class="page-subtitle">View your account information</p>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="default-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div class="profile-heading">
+            <h3>{{ request.user.get_full_name|default:request.user.username }}</h3>
+            <p>Hostel Warden</p>
+            <span class="active-status">Active Account</span>
+        </div>
+    </section>
+
+    <!-- Personal Information -->
+    <section class="profile-card">
+
+        <div class="profile-card-heading">
+            <h3>Personal Information</h3>
+            <button type="button" id="editProfileBtn" class="edit-btn">
+                ✎ Edit Profile
+            </button>
+        </div>
+
+        <form id="profileForm">
+
+            <div class="profile-grid">
+
+                <div class="info-item">
+                    <label>Full Name</label>
+                    <p>{{ request.user.get_full_name|default:"Not added" }}</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Email Address</label>
+                    <p>{{ request.user.email|default:"Not added" }}</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Phone Number</label>
+                    <input
+                        type="text"
+                        name="phone"
+                        value="{{ request.user.phone|default:'' }}"
+                        data-editable
+                        disabled
+                    >
+                </div>
+
+                <div class="info-item">
+                    <label>Employee ID</label>
+                    <p>{{ request.user.employee_id|default:"Not added" }}</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Designation</label>
+                    <p>{{ request.user.designation|default:"Not added" }}</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Department</label>
+                    <p>{{ request.user.department|default:"Not added" }}</p>
+                </div>
+
+            </div>
+
+            <div class="edit-actions" hidden>
+                <button type="button" id="cancelEdit" class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveProfile" class="save-btn">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/profile.js' %}"></script>
+{% endblock %}

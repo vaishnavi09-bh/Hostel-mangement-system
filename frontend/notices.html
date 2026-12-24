@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Notice | Avasa Hostel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link rel="stylesheet" href="static/css/sidebar.css">
+    <link rel="stylesheet" href="static/css/notices.css">
+</head>
+
+<body data-page="notices">
+
+    <!-- Shared Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="notice-topbar">
+            <div class="notice-topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    ☰
+                </button>
+                <h2>Create &amp; Publish Notice</h2>
+            </div>
+        </header>
+
+        <div class="notice-content">
+
+            <section class="notice-card">
+
+                <div class="notice-card-heading">
+                    <div>
+                        <h1>Create New Notice</h1>
+                        <p>Share important updates with hostel students.</p>
+                    </div>
+                    <span class="notice-icon">📢</span>
+                </div>
+
+                <form id="noticeForm">
+
+                    <!-- Notice Title -->
+                    <div class="notice-form-group">
+                        <label for="noticeTitle">
+                            Notice Title <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="noticeTitle"
+                            name="noticeTitle"
+                            placeholder="e.g. Republic Day Flag Hoisting & Hostel Timings"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <!-- Audience and Date -->
+                    <div class="notice-form-grid">
+
+                        <div class="notice-form-group">
+                            <label for="targetAudience">
+                                Target Audience <span>*</span>
+                            </label>
+
+                            <select id="targetAudience" name="targetAudience" required>
+                                <option value="all">All Residence Blocks</option>
+                                <option value="block-a">Block A</option>
+                                <option value="block-b">Block B</option>
+                                <option value="block-c">Block C</option>
+                                <option value="students">All Students</option>
+                                <option value="wardens">Wardens</option>
+                            </select>
+                        </div>
+
+                        <div class="notice-form-group">
+                            <label for="publishingDate">
+                                Publishing Date <span>*</span>
+                            </label>
+
+                            <input
+                                type="date"
+                                id="publishingDate"
+                                name="publishingDate"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <!-- Description -->
+                    <div class="notice-form-group">
+                        <label for="noticeDescription">
+                            Notice Description <span>*</span>
+                        </label>
+
+                        <textarea
+                            id="noticeDescription"
+                            name="noticeDescription"
+                            rows="6"
+                            placeholder="Write the full circular text for students..."
+                            maxlength="5000"
+                            required
+                        ></textarea>
+
+                        <div class="character-count">
+                            <span id="characterCount">0</span>/5000 characters
+                        </div>
+                    </div>
+
+                    <!-- Attachment -->
+                    <div class="notice-form-group">
+
+                        <label for="noticeAttachment">
+                            Attachment <small>(PDF or Image, optional)</small>
+                        </label>
+
+                        <label for="noticeAttachment" class="attachment-box">
+                            <span class="attachment-icon">📎</span>
+                            <span id="attachmentText">
+                                Attach official circular document
+                            </span>
+                            <span class="attachment-browse">Browse</span>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="noticeAttachment"
+                            name="noticeAttachment"
+                            accept=".pdf,.png,.jpg,.jpeg,.webp"
+                            hidden
+                        >
+
+                        <p class="attachment-help">
+                            Accepted formats: PDF, JPG, PNG, WEBP. Maximum size: 5 MB.
+                        </p>
+
+                    </div>
+
+                    <!-- Message -->
+                    <div id="noticeMessage" class="notice-message" role="status" aria-live="polite"></div>
+
+                    <!-- Actions -->
+                    <div class="notice-actions">
+
+                        <button type="reset" class="notice-cancel-btn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="notice-publish-btn">
+                            <span>♜</span> Publish Notice
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <footer class="notice-footer">
+                Avasa Hostel · Warden Portal
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="static/js/sidebar.js"></script>
+    <script src="static/js/notices.js"></script>
+
+</body>
+</html>

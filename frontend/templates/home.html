@@ -1,209 +1,118 @@
-```django
+
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Home | Hostel Management System{% endblock %}
 
 {% block extra_css %}
-<style>
-    .home-container {
-        min-height: calc(100vh - 70px);
-        padding: 50px 20px;
-        background: var(--cream, #fffaf6);
-    }
-
-    .welcome-card {
-        background: #ffffff;
-        border: 1px solid #e9ded5;
-        border-radius: 18px;
-        padding: 32px;
-        box-shadow: 0 8px 25px rgba(100, 60, 30, 0.05);
-    }
-
-    .welcome-card h1 {
-        color: #292524;
-        font-weight: 800;
-        margin-bottom: 10px;
-    }
-
-    .welcome-card p {
-        color: #78716c;
-    }
-
-    .feature-card {
-        display: block;
-        height: 100%;
-        padding: 25px;
-        background: #ffffff;
-        border: 1px solid #e9ded5;
-        border-radius: 14px;
-        color: #292524;
-        text-decoration: none;
-        transition: 0.2s ease;
-    }
-
-    .feature-card:hover {
-        border-color: #b45309;
-        transform: translateY(-3px);
-        color: #92400e;
-        box-shadow: 0 8px 20px rgba(100, 60, 30, 0.07);
-    }
-
-    .feature-card h5 {
-        font-weight: 700;
-        margin-bottom: 10px;
-    }
-
-    .feature-card p {
-        color: #78716c;
-        font-size: 14px;
-        margin-bottom: 0;
-    }
-
-    .role-label {
-        display: inline-block;
-        padding: 6px 13px;
-        border-radius: 20px;
-        background: #fff0e6;
-        color: #92400e;
-        font-size: 12px;
-        font-weight: 700;
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
 {% endblock %}
 
 {% block content %}
 
-<main class="home-container">
+<main class="home-page">
 
-    <div class="container">
+    <!-- Welcome section -->
+    <section class="home-welcome">
+        <div>
+            <span class="home-role-label">Hostel Portal</span>
 
-        <!-- Welcome Section -->
-        <section class="welcome-card mb-4">
-
-            <span class="role-label">
-                {{ request.user.role|title }} Portal
-            </span>
-
-            <h1 class="mt-3">
-                Welcome, {{ request.user.username }}!
+            <h1>
+                Welcome,
+                {{ request.user.get_full_name|default:request.user.username }}!
             </h1>
 
             <p>
                 Welcome to the Hostel Management System.
                 Access your available services below.
             </p>
+        </div>
+    </section>
 
-        </section>
+    <!-- Services -->
+    <section class="services-section">
 
-        <!-- Warden Content -->
-        {% if request.user.role == "warden" %}
+        <div class="services-heading">
+            <h2>Available Services</h2>
+            <p>Access the services assigned to your account.</p>
+        </div>
 
-            <h4 class="fw-bold mb-3">Warden Services</h4>
+        <div class="services-grid">
 
-            <div class="row g-3">
+            {% if can_manage_students %}
+            <a href="#" class="service-card">
+                <div class="service-icon">♙</div>
+                <h3>Manage Students</h3>
+                <p>View, add and manage student records.</p>
+                <span class="service-action">Open service →</span>
+            </a>
+            {% endif %}
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Manage Students</h5>
-                        <p>View, add and manage student records.</p>
-                    </a>
-                </div>
+            {% if can_review_leave %}
+            <a href="#" class="service-card">
+                <div class="service-icon">▤</div>
+                <h3>Leave Applications</h3>
+                <p>Review and manage student leave requests.</p>
+                <span class="service-action">Open service →</span>
+            </a>
+            {% endif %}
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Leave Applications</h5>
-                        <p>Review and manage student leave requests.</p>
-                    </a>
-                </div>
+            {% if can_manage_complaints %}
+            <a href="#" class="service-card">
+                <div class="service-icon">⚠</div>
+                <h3>Complaints</h3>
+                <p>Review and manage student complaints.</p>
+                <span class="service-action">Open service →</span>
+            </a>
+            {% endif %}
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Complaints</h5>
-                        <p>Review and manage hostel complaints.</p>
-                    </a>
-                </div>
+            {% if can_manage_notices %}
+            <a href="#" class="service-card">
+                <div class="service-icon">▣</div>
+                <h3>Notices</h3>
+                <p>Manage important hostel announcements.</p>
+                <span class="service-action">Open service →</span>
+            </a>
+            {% endif %}
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Notices</h5>
-                        <p>Manage important hostel announcements.</p>
-                    </a>
-                </div>
+            {% if is_student %}
+            <a href="#" class="service-card">
+                <div class="service-icon">♙</div>
+                <h3>My Profile</h3>
+                <p>View your personal and hostel information.</p>
+                <span class="service-action">Open service →</span>
+            </a>
 
-            </div>
+            <a href="#" class="service-card">
+                <div class="service-icon">▤</div>
+                <h3>My Leave Requests</h3>
+                <p>View your leave applications and their status.</p>
+                <span class="service-action">Open service →</span>
+            </a>
 
-        <!-- Student Content -->
-        {% elif request.user.role == "student" %}
+            <a href="#" class="service-card">
+                <div class="service-icon">▣</div>
+                <h3>Hostel Notices</h3>
+                <p>Read the latest hostel announcements.</p>
+                <span class="service-action">Open service →</span>
+            </a>
+            {% endif %}
 
-            <h4 class="fw-bold mb-3">Student Services</h4>
+        </div>
 
-            <div class="row g-3">
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>My Profile</h5>
-                        <p>View your personal and hostel information.</p>
-                    </a>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Leave Requests</h5>
-                        <p>View and manage your leave requests.</p>
-                    </a>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Hostel Notices</h5>
-                        <p>Read the latest hostel announcements.</p>
-                    </a>
-                </div>
-
-            </div>
-
-        <!-- Principal Content -->
-        {% elif request.user.role == "principal" %}
-
-            <h4 class="fw-bold mb-3">Principal Services</h4>
-
-            <div class="row g-3">
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Student Overview</h5>
-                        <p>View hostel student information.</p>
-                    </a>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Reports</h5>
-                        <p>Access hostel reports and information.</p>
-                    </a>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="#" class="feature-card">
-                        <h5>Notices</h5>
-                        <p>View important hostel announcements.</p>
-                    </a>
-                </div>
-
-            </div>
-
-        {% else %}
-
-            <div class="alert alert-warning">
-                Your account role is not recognized.
-                Please contact the administrator.
-            </div>
-
+        {% if not is_student and not can_manage_students and not can_review_leave and not can_manage_complaints and not can_manage_notices %}
+        <div class="no-services">
+            <h3>No services available</h3>
+            <p>Please contact the administrator to check your account permissions.</p>
+        </div>
         {% endif %}
 
-    </div>
+    </section>
+
+    <footer class="home-footer">
+        Hostel Management System · Your Account Portal
+    </footer>
 
 </main>
 
 {% endblock %}
-```

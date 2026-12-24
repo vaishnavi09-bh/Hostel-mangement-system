@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!container) return;
 
     try {
-        const response = await fetch("./components/sidebar.html");
+        const response = await fetch("components/sidebar.html");
 
         if (!response.ok) {
             throw new Error(`Sidebar loading failed: ${response.status}`);

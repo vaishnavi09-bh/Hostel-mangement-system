@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Warden Profile | Hostel Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/sidebar.css">
+    <link rel="stylesheet" href="../static/css/profile.css">
+</head>
+
+<body data-page="profile">
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+
+        <div class="profile-page">
+
+            <!-- Page Heading -->
+            <header class="page-header">
+                <h1>My Profile</h1>
+                <p>View and manage your registered warden account information.</p>
+            </header>
+
+            <!-- Profile Overview -->
+            <section class="profile-overview">
+
+                <div class="profile-overview-top">
+
+                    <div class="default-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div class="profile-heading">
+                        <span class="role-label">WARDEN</span>
+                        <h2>Hostel Warden</h2>
+                        <p>Hostel Administration &amp; Operations</p>
+                    </div>
+
+                    <span class="active-status">
+                        <span class="status-dot"></span>
+                        Active Account
+                    </span>
+
+                </div>
+
+                <div class="profile-summary">
+
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <div>
+                            <label>Employee ID</label>
+                            <strong>WARDEN001</strong>
+                        </div>
+                    </div>
+
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="bi bi-buildings"></i>
+                        </div>
+                        <div>
+                            <label>Department</label>
+                            <strong>Hostel Administration</strong>
+                        </div>
+                    </div>
+
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div>
+                            <label>Direct Contact</label>
+                            <strong>9876543210</strong>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Personal Information -->
+            <section class="profile-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Your registered account details</p>
+                    </div>
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="profile-grid">
+
+                        <div class="info-item">
+                            <label><i class="bi bi-person"></i> Full Name</label>
+                            <p>Hostel Warden</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label><i class="bi bi-envelope"></i> Email Address</label>
+                            <p>warden@hostelportal.edu</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label><i class="bi bi-telephone"></i> Phone Number</label>
+                            <input
+                                type="tel"
+                                name="phone"
+                                value="9876543210"
+                                data-editable
+                                disabled
+                            >
+                        </div>
+
+                        <div class="info-item">
+                            <label><i class="bi bi-person-badge"></i> Employee ID</label>
+                            <p>WARDEN001</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label><i class="bi bi-briefcase"></i> Designation</label>
+                            <p>Hostel Warden</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label><i class="bi bi-buildings"></i> Department</label>
+                            <p>Hostel Administration</p>
+                        </div>
+
+                    </div>
+
+                    <div class="edit-actions" hidden>
+                        <button type="button" id="cancelEdit" class="cancel-btn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" id="saveProfile" class="save-btn">
+                            <i class="bi bi-check-lg"></i> Save Changes
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- About -->
+            <section class="profile-card about-card">
+
+                <h3>About</h3>
+
+                <p class="about-text">
+                    Responsible for managing hostel operations, maintaining
+                    discipline and ensuring a safe and comfortable environment
+                    for students.
+                </p>
+
+                <div class="responsibility-heading">Responsibilities</div>
+
+                <div class="responsibility-tags">
+                    <span><i class="bi bi-people"></i> Student Management</span>
+                    <span><i class="bi bi-calendar-check"></i> Leave Approval</span>
+                    <span><i class="bi bi-chat-square-text"></i> Complaint Management</span>
+                    <span><i class="bi bi-building"></i> Hostel Administration</span>
+                </div>
+
+            </section>
+
+            <div class="profile-note">
+                <i class="bi bi-info-circle"></i>
+                Your account information is managed by the hostel administration.
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const container = document.getElementById("sidebar-container");
+
+            try {
+                const response = await fetch("../components/sidebar.html");
+
+                if (!response.ok) {
+                    throw new Error("Sidebar loading failed");
+                }
+
+                container.innerHTML = await response.text();
+
+                const sidebar = document.getElementById("sidebar");
+                const overlay = document.getElementById("sidebarOverlay");
+                const menuToggle = document.getElementById("menuToggle");
+
+                document.querySelectorAll(".nav-link").forEach(link => {
+                    if (link.dataset.page === "profile") {
+                        link.classList.add("active");
+                    }
+
+                    link.addEventListener("click", () => {
+                        if (window.innerWidth <= 768) {
+                            sidebar?.classList.remove("open");
+                            overlay?.classList.remove("show");
+                        }
+                    });
+                });
+
+                menuToggle?.addEventListener("click", () => {
+                    sidebar?.classList.toggle("open");
+                    overlay?.classList.toggle("show");
+                });
+
+                overlay?.addEventListener("click", () => {
+                    sidebar?.classList.remove("open");
+                    overlay?.classList.remove("show");
+                });
+
+            } catch (error) {
+                console.error("Sidebar error:", error);
+            }
+        });
+    </script>
+
+    <script src="../static/js/profile.js"></script>
+
+</body>
+</html>
