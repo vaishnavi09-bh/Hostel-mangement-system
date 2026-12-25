@@ -2,100 +2,169 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Warden Profile{% endblock %}
+{% block title %}Warden Profile | Hostel Management System{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/profile.css' %}">
 {% endblock %}
 
 {% block content %}
+
 <div class="profile-page">
 
-    <h2>My Profile</h2>
-    <p class="page-subtitle">View your account information</p>
+    <!-- Page heading -->
+    <header class="page-header">
+        <div>
+            <h1>My Profile</h1>
+            <p>View your account information and profile details.</p>
+        </div>
+    </header>
 
-    <!-- Profile Header -->
-    <section class="profile-header">
-        <div class="default-avatar">
-            <i class="bi bi-person-fill"></i>
+    <!-- Profile overview -->
+    <section class="profile-overview">
+
+        <div class="profile-overview-top">
+
+            <div class="default-avatar" aria-label="Default profile avatar">
+                W
+            </div>
+
+            <div class="profile-heading">
+                <span class="role-label">WARDEN ACCOUNT</span>
+
+                <h2>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </h2>
+
+                <p>Hostel Warden</p>
+
+                <span class="active-status">
+                    <span class="status-dot"></span>
+                    Active Account
+                </span>
+            </div>
+
         </div>
 
-        <div class="profile-heading">
-            <h3>{{ request.user.get_full_name|default:request.user.username }}</h3>
-            <p>Hostel Warden</p>
-            <span class="active-status">Active Account</span>
+        <!-- Account summary -->
+        <div class="profile-summary">
+
+            <div class="summary-item">
+                <div class="summary-icon">@</div>
+
+                <div class="summary-details">
+                    <label>Email Address</label>
+                    <strong>
+                        {{ request.user.email|default:"Not added" }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-icon">ID</div>
+
+                <div class="summary-details">
+                    <label>Username</label>
+                    <strong>
+                        {{ request.user.username|default:"Not available" }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-icon">W</div>
+
+                <div class="summary-details">
+                    <label>Account Type</label>
+                    <strong>Hostel Warden</strong>
+                </div>
+            </div>
+
         </div>
+
     </section>
 
-    <!-- Personal Information -->
+    <!-- Personal information -->
     <section class="profile-card">
 
-        <div class="profile-card-heading">
-            <h3>Personal Information</h3>
-            <button type="button" id="editProfileBtn" class="edit-btn">
-                ✎ Edit Profile
-            </button>
+        <div class="section-heading">
+            <div>
+                <h3>Personal Information</h3>
+                <p>Basic information associated with your account.</p>
+            </div>
         </div>
 
-        <form id="profileForm">
+        <div class="profile-grid">
 
-            <div class="profile-grid">
-
-                <div class="info-item">
-                    <label>Full Name</label>
-                    <p>{{ request.user.get_full_name|default:"Not added" }}</p>
-                </div>
-
-                <div class="info-item">
-                    <label>Email Address</label>
-                    <p>{{ request.user.email|default:"Not added" }}</p>
-                </div>
-
-                <div class="info-item">
-                    <label>Phone Number</label>
-                    <input
-                        type="text"
-                        name="phone"
-                        value="{{ request.user.phone|default:'' }}"
-                        data-editable
-                        disabled
-                    >
-                </div>
-
-                <div class="info-item">
-                    <label>Employee ID</label>
-                    <p>{{ request.user.employee_id|default:"Not added" }}</p>
-                </div>
-
-                <div class="info-item">
-                    <label>Designation</label>
-                    <p>{{ request.user.designation|default:"Not added" }}</p>
-                </div>
-
-                <div class="info-item">
-                    <label>Department</label>
-                    <p>{{ request.user.department|default:"Not added" }}</p>
-                </div>
-
+            <div class="info-item">
+                <label>Full Name</label>
+                <p>
+                    {{ request.user.get_full_name|default:"Not added" }}
+                </p>
             </div>
 
-            <div class="edit-actions" hidden>
-                <button type="button" id="cancelEdit" class="cancel-btn">
-                    Cancel
-                </button>
-
-                <button type="submit" id="saveProfile" class="save-btn">
-                    Save Changes
-                </button>
+            <div class="info-item">
+                <label>Username</label>
+                <p>
+                    {{ request.user.username|default:"Not available" }}
+                </p>
             </div>
 
-        </form>
+            <div class="info-item">
+                <label>Email Address</label>
+                <p>
+                    {{ request.user.email|default:"Not added" }}
+                </p>
+            </div>
+
+            <div class="info-item">
+                <label>Account Role</label>
+                <p>Hostel Warden</p>
+            </div>
+
+        </div>
 
     </section>
 
-</div>
-{% endblock %}
+    <!-- About profile -->
+    <section class="profile-card about-card">
 
-{% block extra_js %}
-<script src="{% static 'js/profile.js' %}"></script>
+        <div class="section-heading">
+            <div>
+                <h3>About Your Account</h3>
+                <p>Information about your access to the hostel portal.</p>
+            </div>
+        </div>
+
+        <p class="about-text">
+            This account provides access to the Hostel Management System
+            according to the permissions assigned by the administration.
+            You can use the available portal services to manage your
+            assigned hostel responsibilities.
+        </p>
+
+        <div class="responsibility-heading">
+            Account Information
+        </div>
+
+        <div class="responsibility-tags">
+            <span>Warden Portal</span>
+            <span>Account Management</span>
+            <span>Hostel Administration</span>
+        </div>
+
+    </section>
+
+    <!-- Information note -->
+    <div class="profile-note">
+        <span class="note-icon" aria-hidden="true">i</span>
+
+        <p>
+            For changes to your registered account information,
+            contact the system administrator.
+        </p>
+    </div>
+
+</div>
+
 {% endblock %}
