@@ -189,7 +189,7 @@
             const container = document.getElementById("sidebar-container");
 
             try {
-                const response = await fetch("../components/sidebar.html");
+                const response = await fetch("../templates/includes/sidebar.html");
 
                 if (!response.ok) {
                     throw new Error("Sidebar loading failed");
