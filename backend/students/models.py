@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.validators import RegexValidator
 from django.db import models
 
 
@@ -10,7 +11,20 @@ class StudentProfile(models.Model):
     )
 
     full_name = models.CharField(max_length=150)
-    roll_number = models.CharField(max_length=30, unique=True)
+
+    roll_number = models.CharField(max_length=30, unique=False)
+
+    enrollment_number = models.CharField(
+        max_length=11,
+        unique=True,
+        validators=[
+            RegexValidator(
+                regex=r'^\d{11}$',
+                message='Enrollment number must contain exactly 11 digits.'
+            )
+        ]
+    )
+
     course = models.CharField(max_length=100)
     year_or_semester = models.CharField(max_length=20)
 
