@@ -1,3 +1,4 @@
+
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
@@ -7,6 +8,7 @@ from PIL import Image, UnidentifiedImageError
 
 from .models import ImageDetection
 from .detector import detect_image
+from .serializers import ImageDetectionUploadSerializer
 
 
 class ImageDetectionView(APIView):
@@ -14,14 +16,25 @@ class ImageDetectionView(APIView):
     parser_classes = [MultiPartParser, FormParser]
 
     def post(self, request):
-        uploaded_image = request.FILES.get("image")
-
-        if not uploaded_image:
+        # Only students and wardens can submit evidence.
+        if request.user.role not in ["student", "warden"]:
             return Response(
-                {"error": "Please upload an image."},
+                {"error": "You are not allowed to upload evidence."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        # Validate uploaded image using the serializer.
+        serializer = ImageDetectionUploadSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(
+                serializer.errors,
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        uploaded_image = serializer.validated_data["image"]
+
+        # Verify image and run AI detection.
         try:
             with Image.open(uploaded_image) as image:
                 image.verify()
@@ -29,11 +42,15 @@ class ImageDetectionView(APIView):
             uploaded_image.seek(0)
 
             with Image.open(uploaded_image) as image:
-                result = detect_image(image.convert("RGB"))
+                rgb_image = image.convert("RGB")
+                try:
+                    result = detect_image(rgb_image)
+                finally:
+                    rgb_image.close()
 
-        except (UnidentifiedImageError, OSError):
+        except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
             return Response(
-                {"error": "Invalid image file."},
+                {"error": "Invalid or unsupported image file."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -43,6 +60,7 @@ class ImageDetectionView(APIView):
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
+        # Save prediction for human review.
         detection = ImageDetection.objects.create(
             image=uploaded_image,
             uploaded_by=request.user,
