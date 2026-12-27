@@ -1,14 +1,19 @@
 
+from django.utils import timezone
+from PIL import Image, UnidentifiedImageError
+
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework import status
-from PIL import Image, UnidentifiedImageError
 
 from .models import ImageDetection
 from .detector import detect_image
-from .serializers import ImageDetectionUploadSerializer
+from .serializers import (
+    ImageDetectionUploadSerializer,
+    ImageDetectionReviewSerializer,
+)
 
 
 class ImageDetectionView(APIView):
@@ -16,25 +21,19 @@ class ImageDetectionView(APIView):
     parser_classes = [MultiPartParser, FormParser]
 
     def post(self, request):
-        # Only students and wardens can submit evidence.
         if request.user.role not in ["student", "warden"]:
             return Response(
                 {"error": "You are not allowed to upload evidence."},
                 status=status.HTTP_403_FORBIDDEN,
             )
 
-        # Validate uploaded image using the serializer.
         serializer = ImageDetectionUploadSerializer(data=request.data)
 
         if not serializer.is_valid():
-            return Response(
-                serializer.errors,
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
         uploaded_image = serializer.validated_data["image"]
 
-        # Verify image and run AI detection.
         try:
             with Image.open(uploaded_image) as image:
                 image.verify()
@@ -53,14 +52,12 @@ class ImageDetectionView(APIView):
                 {"error": "Invalid or unsupported image file."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-
         except Exception:
             return Response(
                 {"error": "Image analysis is temporarily unavailable."},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
-        # Save prediction for human review.
         detection = ImageDetection.objects.create(
             image=uploaded_image,
             uploaded_by=request.user,
@@ -77,4 +74,81 @@ class ImageDetectionView(APIView):
                 "review_status": "Pending human review",
             },
             status=status.HTTP_201_CREATED,
+        )
+
+
+class WardenDetectionReviewView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        if request.user.role != "warden":
+            return Response(
+                {"error": "Only wardens can view detection reviews."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        detections = ImageDetection.objects.filter(
+            is_reviewed=False
+        ).select_related("uploaded_by")
+
+        data = [
+            {
+                "id": item.id,
+                "image": request.build_absolute_uri(item.image.url),
+                "uploaded_by": item.uploaded_by.username,
+                "ai_label": item.label,
+                "confidence_score": item.confidence_score,
+                "created_at": item.created_at,
+            }
+            for item in detections
+        ]
+
+        return Response(data)
+
+    def post(self, request, detection_id):
+        if request.user.role != "warden":
+            return Response(
+                {"error": "Only wardens can review detections."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        try:
+            detection = ImageDetection.objects.get(pk=detection_id)
+        except ImageDetection.DoesNotExist:
+            return Response(
+                {"error": "Detection not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        if detection.is_reviewed:
+            return Response(
+                {"error": "This detection has already been reviewed."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        serializer = ImageDetectionReviewSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        detection.human_decision = serializer.validated_data["human_decision"]
+        detection.reviewed_by = request.user
+        detection.reviewed_at = timezone.now()
+        detection.is_reviewed = True
+
+        detection.save(
+            update_fields=[
+                "human_decision",
+                "reviewed_by",
+                "reviewed_at",
+                "is_reviewed",
+            ]
+        )
+
+        return Response(
+            {
+                "message": "Detection reviewed successfully.",
+                "detection": ImageDetectionReviewSerializer(detection).data,
+            },
+            status=status.HTTP_200_OK,
         )

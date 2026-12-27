@@ -92,3 +92,63 @@ class ImageDetectionAPITests(TestCase):
         )
 
         self.assertEqual(response.status_code, 403)
+
+    
+    def create_detection(self):
+        return ImageDetection.objects.create(
+            image=create_test_image(),
+            uploaded_by=self.user,
+            label="ai",
+            confidence_score=0.95,
+        )
+
+    def test_student_cannot_view_reviews(self):
+        response = self.client.get("/ai-detection/reviews/")
+        self.assertEqual(response.status_code, 403)
+
+    def test_warden_can_view_pending_reviews(self):
+        warden = User.objects.create_user(
+            username="warden_test",
+            password="testpassword123",
+            role="warden",
+        )
+        self.client.force_login(warden)
+        self.create_detection()
+
+        response = self.client.get("/ai-detection/reviews/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()), 1)
+
+    def test_warden_can_review_detection(self):
+        warden = User.objects.create_user(
+            username="warden_test",
+            password="testpassword123",
+            role="warden",
+        )
+        self.client.force_login(warden)
+        detection = self.create_detection()
+
+        response = self.client.post(
+            f"/ai-detection/reviews/{detection.id}/",
+            {"human_decision": "accepted"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        detection.refresh_from_db()
+        self.assertTrue(detection.is_reviewed)
+        self.assertEqual(detection.human_decision, "accepted")
+        self.assertEqual(detection.reviewed_by, warden)
+        self.assertIsNotNone(detection.reviewed_at)
+
+    def test_student_cannot_review_detection(self):
+        detection = self.create_detection()
+
+        response = self.client.post(
+            f"/ai-detection/reviews/{detection.id}/",
+            {"human_decision": "accepted"},
+        )
+
+        self.assertEqual(response.status_code, 403)
+
