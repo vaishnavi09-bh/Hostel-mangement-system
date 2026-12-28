@@ -4,6 +4,34 @@ import django.core.validators
 from django.db import migrations, models
 
 
+def assign_unique_enrollment_numbers(apps, schema_editor):
+    StudentProfile = apps.get_model('students', 'StudentProfile')
+    database = schema_editor.connection.alias
+
+    profiles = StudentProfile.objects.using(database).order_by('pk')
+
+    for number, profile in enumerate(profiles.iterator(), start=1):
+        if number > 99999999999:
+            raise RuntimeError(
+                'Cannot generate enough unique 11-digit temporary numbers.'
+            )
+
+        temporary_number = f'{number:011d}'
+
+        StudentProfile.objects.using(database).filter(
+            pk=profile.pk
+        ).update(enrollment_number=temporary_number)
+
+
+def clear_enrollment_numbers(apps, schema_editor):
+    StudentProfile = apps.get_model('students', 'StudentProfile')
+    database = schema_editor.connection.alias
+
+    StudentProfile.objects.using(database).all().update(
+        enrollment_number=None
+    )
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -15,18 +43,37 @@ class Migration(migrations.Migration):
             model_name='studentprofile',
             name='enrollment_number',
             field=models.CharField(
-                default='00000000000',
+                max_length=11,
+                null=True,
+                validators=[
+                    django.core.validators.RegexValidator(
+                        message='Enrollment number must contain exactly 11 digits.',
+                        regex=r'^\d{11}$'
+                    )
+                ],
+            ),
+        ),
+
+        migrations.RunPython(
+            assign_unique_enrollment_numbers,
+            reverse_code=clear_enrollment_numbers,
+        ),
+
+        migrations.AlterField(
+            model_name='studentprofile',
+            name='enrollment_number',
+            field=models.CharField(
                 max_length=11,
                 unique=True,
                 validators=[
                     django.core.validators.RegexValidator(
                         message='Enrollment number must contain exactly 11 digits.',
-                        regex='^\\d{11}$'
+                        regex=r'^\d{11}$'
                     )
-                ]
+                ],
             ),
-            preserve_default=False,
         ),
+
         migrations.AlterField(
             model_name='studentprofile',
             name='roll_number',
